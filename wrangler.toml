@@ -1,0 +1,23 @@
+name = "cloakwatch"
+main = "worker/worker.js"
+compatibility_date = "2026-12-01"
+
+# Every hour. Each run checks BATCH_SIZE sites, rotating through the list.
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+SITES = "https://example.com"
+LANG = "en"
+BATCH_SIZE = "6"
+
+# Optional: remember the last verdict so you are alerted only on changes.
+# Create it with: npx wrangler kv namespace create STATE
+# [[kv_namespaces]]
+# binding = "STATE"
+# id = "<your namespace id>"
+
+# Secrets (never put them in this file):
+#   npx wrangler secret put WEBHOOK_URL
+#   npx wrangler secret put ACCESS_TOKEN
+#   npx wrangler secret put SAFE_BROWSING_KEY

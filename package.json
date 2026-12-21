@@ -1,0 +1,41 @@
+{
+  "name": "cloakwatch",
+  "version": "0.1.0",
+  "description": "Detects cloaking on hacked sites: pages that show one thing to you and another to Google, mobile visitors or ad clicks. CLI + Cloudflare Worker, zero dependencies.",
+  "type": "module",
+  "bin": {
+    "cloakwatch": "bin/cloakwatch.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "worker",
+    "wrangler.toml"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "cloaking",
+    "malware",
+    "wordpress",
+    "security",
+    "google-ads",
+    "seo",
+    "hacked-site",
+    "redirect",
+    "cloudflare-workers",
+    "monitoring"
+  ],
+  "author": "Robin Sartorio",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robindns/cloakwatch.git"
+  },
+  "homepage": "https://github.com/robindns/cloakwatch#readme"
+}
