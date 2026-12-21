@@ -2,6 +2,8 @@
 
 **Your site looks fine to you. Google sees a casino.**
 
+<p align="center"><img src="docs/demo-en.png" alt="cloakwatch output for a hacked site: mobile visitors and ad clicks are redirected to a spam domain, Googlebot and AdsBot get Japanese spam" width="900"><br><sub>Real output against a simulated hacked site (reserved <code>.example</code> domains).</sub></p>
+
 `cloakwatch` detects *cloaking*: hacked pages that show the real site to the owner and spam, malware or a redirect to Google, to mobile visitors or to people who click your ads. It is the usual reason Google Ads disapproves a site for *"compromised site"* or *"malicious software"* while the owner swears nothing is wrong.
 
 Open source, zero dependencies, runs as a CLI or as a free Cloudflare Worker that watches your sites every hour.
@@ -10,23 +12,6 @@ Open source, zero dependencies, runs as a CLI or as a free Cloudflare Worker tha
 
 ```
 npx github:robindns/cloakwatch https://your-site.com
-```
-
-```
-cloakwatch v0.1.0  https://your-site.com/
-🔴 Likely compromised
-
-Views tested:
-  desktop visitor               200
-  mobile visitor from Google    302 → cheap-pills.example
-  Google Ads click (mobile)     302 → cheap-pills.example
-  mobile visitor from Facebook  200  100% same as normal visitor
-  Googlebot                     200  12% same as normal visitor
-  AdsBot (Google Ads robot)     200  12% same as normal visitor
-
-Findings:
-  🔴 CRITICAL  Redirects to another domain (https://cheap-pills.example/) only for: mobile visitor from Google, Google Ads click (mobile). This is the classic pattern of a hacked site.
-  🔴 CRITICAL  Japanese/Chinese text appears only for: Googlebot, AdsBot (Google Ads robot) (the "Japanese keyword hack").
 ```
 
 ## Why this exists: nothing open source does it

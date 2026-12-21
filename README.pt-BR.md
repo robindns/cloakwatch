@@ -2,6 +2,8 @@
 
 **Para você, o site está normal. Para o Google, é um cassino.**
 
+<p align="center"><img src="docs/demo-pt.png" alt="Resultado do cloakwatch num site invadido: celular e clique de anúncio são redirecionados para um domínio de spam, Googlebot e AdsBot recebem spam em japonês" width="900"><br><sub>Saída real contra um site invadido simulado (domínios <code>.example</code>, reservados).</sub></p>
+
 O `cloakwatch` detecta *cloaking*: sites invadidos que mostram a página verdadeira para o dono e spam, vírus ou um redirecionamento para o Google, para quem acessa pelo celular ou para quem clica no seu anúncio. É o motivo mais comum de o Google Ads reprovar um site por *"site comprometido"* ou *"software malicioso"* enquanto o dono jura que está tudo certo.
 
 Código aberto, zero dependências. Roda no terminal ou como um Cloudflare Worker gratuito que vigia seus sites de hora em hora.
@@ -10,23 +12,6 @@ Código aberto, zero dependências. Roda no terminal ou como um Cloudflare Worke
 
 ```
 npx github:robindns/cloakwatch https://seusite.com.br --lang pt
-```
-
-```
-cloakwatch v0.1.0  https://seusite.com.br/
-🔴 Provavelmente invadido
-
-Visões testadas:
-  visitante no computador         200
-  celular vindo do Google         302 → remedio-barato.example
-  clique no Google Ads (celular)  302 → remedio-barato.example
-  celular vindo do Facebook       200  100% igual ao visitante normal
-  Googlebot                       200  12% igual ao visitante normal
-  AdsBot (robô do Google Ads)     200  12% igual ao visitante normal
-
-Achados:
-  🔴 CRÍTICO  Redireciona para outro domínio (https://remedio-barato.example/) só para: celular vindo do Google, clique no Google Ads (celular). É o padrão clássico de site invadido.
-  🔴 CRÍTICO  Texto em japonês/chinês aparece só para: Googlebot, AdsBot (robô do Google Ads) (o "Japanese keyword hack").
 ```
 
 ## Por que ele existe: não há nada aberto que faça isso
